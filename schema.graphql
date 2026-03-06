@@ -1,0 +1,23 @@
+type Burn @entity {
+  id: ID!
+  block: Int!
+  address: String! @index
+  value: BigInt!
+  txHash: String!
+}
+
+type VaultAttributes {
+  vaultId: Int!
+}
+
+type ContractAttributes {
+  contractAddress: String!
+}
+
+union ItemAttributes = VaultAttributes | ContractAttributes
+
+type Allocation @entity {
+  id: ID!
+  amount: BigInt!
+  attributes: ItemAttributes!
+}
